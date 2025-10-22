@@ -6,73 +6,122 @@ import java.util.*;
 import java.util.concurrent.*;
 
 public class Servidor {
-
     private int puerto;
-    private ServerSocket servidorSocket;
-    private ExecutorService pool;
-    private Map<String, Socket> clientesConectados = new ConcurrentHashMap<>();
+    private int maxClientes;
+    private ServerSocket serverSocket;
+    private final Map<String, ClienteHandler> clientes = new HashMap<>();
+    private final List<String> mensajesLog = new ArrayList<>();
+    private final LogServidor logger;
+    private final int estadisticaSegs;
+    private long inicio;
 
-    public Servidor(int puerto) {
+    public Servidor(int puerto, int maxClientes, int estadisticaSegs) {
         this.puerto = puerto;
+        this.maxClientes = maxClientes;
+        this.logger = new LogServidor("servidor_log.txt");
+        this.estadisticaSegs = estadisticaSegs;
     }
 
-    public void iniciar() {
+    public void start() {
+        inicio = System.currentTimeMillis();
         try {
-            servidorSocket = new ServerSocket(puerto);
-            pool = Executors.newCachedThreadPool();
-            System.out.println("Servidor iniciado en el puerto " + puerto);
+            serverSocket = new ServerSocket(puerto);
+            logger.log("Servidor arrancado en puerto " + puerto);
+            System.out.println("Servidor arrancado en puerto " + puerto);
 
+            // Monitor de estadísticas
+            MonitorServidor monitor = new MonitorServidor(this, estadisticaSegs);
+            new Thread(monitor).start();
+//TODO Revisar para quitar los while true y continue
             while (true) {
-                Socket clienteSocket = servidorSocket.accept();
-                System.out.println("Nuevo cliente conectado: " + clienteSocket.getInetAddress());
-                pool.execute(new ManejadorCliente(clienteSocket, this)); // 👈 Le paso la referencia del servidor
+                Socket socket = serverSocket.accept();
+                synchronized (this) {
+                    if (clientes.size() >= maxClientes) {
+                        PrintWriter out = new PrintWriter(socket.getOutputStream(), true);
+                        out.println("ERROR:Servidor lleno. Rechazando conexión.");
+                        logger.log("Rechazada conexión desde " + socket.getInetAddress());
+                        socket.close();
+                        continue;
+                    }
+                }
+                // Crear handler para el cliente
+                ClienteHandler handler = new ClienteHandler(socket, this);
+                new Thread(handler).start();
             }
-
         } catch (IOException e) {
-            System.err.println("Error en el servidor: " + e.getMessage());
+            logger.log("Error en servidor: " + e.getMessage());
+            e.printStackTrace();
+        } finally {
+            stop();
         }
     }
 
-    // Métodos accesibles para ManejadorCliente 👇
-    public void agregarCliente(String nombre, Socket socket) {
-        clientesConectados.put(nombre, socket);
+    public synchronized boolean registerClient(String username, ClienteHandler handler) {
+        if (clientes.containsKey(username)) return false;
+        clientes.put(username, handler);
+        logger.log("Usuario entró: " + username);
+        broadcastSistema("++ " + username + " se ha conectado ++");
+        return true;
     }
 
-    public void eliminarCliente(String nombre) {
-        clientesConectados.remove(nombre);
+    public synchronized void removeClient(String username) {
+        if (username == null) return;
+        clientes.remove(username);
+        logger.log("Usuario salió: " + username);
+        broadcastSistema("-- " + username + " se ha desconectado --");
     }
 
-    public void enviarATodos(String mensaje) {
-        for (Socket cliente : clientesConectados.values()) {
-            try {
-                PrintWriter out = new PrintWriter(cliente.getOutputStream(), true);
-                out.println(mensaje);
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
+    public synchronized void broadcast(String from, String mensaje) {
+        String full = String.format("PUBLIC:%s:%s", from, mensaje);
+        mensajesLog.add(full);
+        logger.log("Publico de " + from + ": " + mensaje);
+        for (ClienteHandler ch : clientes.values()) {
+            ch.send(full);
         }
     }
 
-    public void enviarPrivado(String destino, String mensaje, PrintWriter salida) {
-        Socket clienteDestino = clientesConectados.get(destino);
-        if (clienteDestino != null) {
-            try {
-                PrintWriter out = new PrintWriter(clienteDestino.getOutputStream(), true);
-                out.println(mensaje);
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
+    public synchronized void sendPrivate(String from, String to, String mensaje) {
+        String fullToSender = String.format("PRIVATE:%s:%s:%s", from, to, mensaje);
+        mensajesLog.add(fullToSender);
+        logger.log("Privado de " + from + " a " + to + ": " + mensaje);
+        ClienteHandler destino = clientes.get(to);
+        ClienteHandler emisor = clientes.get(from);
+        if (destino != null) {
+            destino.send("PRIVATE_FROM:" + from + ":" + mensaje);
+            if (emisor != null) emisor.send("PRIVATE_TO:" + to + ":" + mensaje);
         } else {
-            salida.println("Usuario " + destino + " no encontrado.");
+            if (emisor != null) emisor.send("ERROR:Usuario destino no encontrado: " + to);
         }
     }
 
-    public Set<String> getUsuariosConectados() {
-        return clientesConectados.keySet();
+    public synchronized void broadcastSistema(String mensaje) {
+        for (ClienteHandler ch : clientes.values()) {
+            ch.send("SISTEMA:" + mensaje);
+        }
     }
 
-    public static void main(String[] args) {
-        Servidor servidor = new Servidor(5000);
-        servidor.iniciar();
+    public synchronized String getUltimoMensaje() {
+        if (mensajesLog.isEmpty()) return "Ninguno";
+        return mensajesLog.get(mensajesLog.size() - 1);
+    }
+
+    public synchronized int getNumClientes() {
+        return clientes.size();
+    }
+
+    public long getTiempoActivoSegs() {
+        return (System.currentTimeMillis() - inicio) / 1000;
+    }
+
+    public synchronized Set<String> getUsuarios() {
+        return new HashSet<>(clientes.keySet());
+    }
+
+    public void stop() {
+        try {
+            if (serverSocket != null) serverSocket.close();
+        } catch (IOException e) {
+            // ignorar
+        }
     }
 }

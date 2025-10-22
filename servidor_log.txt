@@ -1,0 +1,82 @@
+2025-10-15 13:02:12 - Servidor arrancado en puerto 5555
+2025-10-15 13:09:44 - Servidor arrancado en puerto 5555
+2025-10-15 13:10:00 - Usuario entró: paco
+2025-10-15 13:10:33 - Usuario entró: pepe
+2025-10-15 13:10:52 - Publico de pepe: /private paco hola
+2025-10-15 13:11:26 - Usuario salió: paco
+2025-10-15 13:11:31 - Usuario salió: pepe
+2025-10-15 13:25:38 - Servidor arrancado en puerto 5555
+2025-10-15 13:25:47 - Usuario entró: pepe
+2025-10-15 13:26:03 - Usuario entró: paco
+2025-10-15 13:26:17 - Publico de pepe: comoooo
+2025-10-15 13:26:21 - Publico de paco: pepepep
+2025-10-15 13:26:57 - Usuario salió: pepe
+2025-10-15 13:27:00 - Usuario salió: paco
+2025-10-15 13:53:50 - Servidor arrancado en puerto 5555
+2025-10-15 13:54:09 - Usuario entró: pepe
+2025-10-15 13:54:18 - Publico de pepe: buenas
+2025-10-15 13:55:16 - Usuario entró: paco
+2025-10-15 13:55:43 - Publico de pepe: puto
+2025-10-15 13:55:48 - Publico de paco: paco
+2025-10-15 13:57:34 - Usuario salió: paco
+2025-10-15 13:57:50 - Publico de pepe: hola
+2025-10-15 13:57:59 - Usuario entró: 1
+2025-10-15 13:58:04 - Usuario salió: 1
+2025-10-15 13:58:06 - Usuario salió: pepe
+2025-10-15 13:58:52 - Usuario entró: usuario1
+2025-10-15 13:59:08 - Usuario entró: usuario2
+2025-10-15 13:59:20 - Publico de usuario2: /private usuario1 hola
+2025-10-15 13:59:57 - Privado de usuario2 a usuario1: buenass
+2025-10-15 14:00:27 - Usuario entró: usuario3
+2025-10-15 14:00:49 - Privado de usuario3 a usuario1: que no me vea usuario2
+2025-10-15 14:01:28 - Publico de usuario1: hola
+2025-10-15 14:01:57 - Privado de usuario3 a usuario3: pepe
+2025-10-15 14:02:23 - Privado de usuario3 a usuario1: como andas
+2025-10-15 14:02:42 - Usuario salió: usuario2
+2025-10-15 14:03:00 - Publico de usuario1: hola
+2025-10-15 14:03:34 - Usuario salió: usuario3
+2025-10-15 14:03:54 - Publico de usuario1: joderrr
+2025-10-15 14:03:59 - Usuario salió: usuario1
+2025-10-22 11:37:23 - Servidor arrancado en puerto 5555
+2025-10-22 11:37:40 - Usuario entró: paco
+2025-10-22 11:37:52 - Usuario entró: pepe
+2025-10-22 11:37:57 - Publico de pepe: hola
+2025-10-22 11:38:13 - Privado de paco a pepe: hola
+2025-10-22 11:38:57 - Usuario salió: paco
+2025-10-22 11:39:02 - Usuario salió: pepe
+2025-10-22 11:43:21 - Servidor arrancado en puerto 5555
+2025-10-22 11:43:38 - Usuario entró: nolose
+2025-10-22 11:43:54 - Usuario entró: nolose2
+2025-10-22 11:44:07 - Publico de nolose2: hola
+2025-10-22 11:44:17 - Publico de nolose: como estas
+2025-10-22 11:44:26 - Publico de nolose2: paco
+2025-10-22 11:44:32 - Publico de nolose: `peco
+2025-10-22 11:44:50 - Privado de nolose a nolose2: buenas
+2025-10-22 11:44:59 - Usuario salió: nolose
+2025-10-22 11:45:09 - Usuario salió: nolose2
+2025-10-22 11:51:10 - Servidor arrancado en puerto 5555
+2025-10-22 11:51:23 - Usuario entró: usuario1
+2025-10-22 11:51:30 - Usuario entró: usuario2
+2025-10-22 11:51:35 - Rechazada conexión desde /127.0.0.1
+2025-10-22 11:52:42 - Publico de usuario2: hola
+2025-10-22 11:52:51 - Publico de usuario1: pcoo
+2025-10-22 11:52:56 - Usuario salió: usuario1
+2025-10-22 11:52:57 - Usuario salió: usuario2
+2025-10-22 11:58:52 - Servidor arrancado en puerto 5555
+2025-10-22 12:04:09 - Usuario entró: paco
+2025-10-22 12:04:19 - Usuario salió: paco
+2025-10-22 12:04:21 - Usuario entró: paco
+2025-10-22 12:04:26 - Usuario salió: paco
+2025-10-22 12:04:31 - Usuario entró: paco
+2025-10-22 12:04:37 - Usuario salió: paco
+2025-10-22 12:04:39 - Usuario entró: paco
+2025-10-22 12:04:50 - Usuario salió: paco
+2025-10-22 12:05:35 - Usuario entró: poco
+2025-10-22 12:05:44 - Usuario salió: poco
+2025-10-22 12:06:04 - Usuario entró: usuario3
+2025-10-22 12:06:08 - Usuario entró: usuario2
+2025-10-22 12:06:12 - Rechazada conexión desde /127.0.0.1
+2025-10-22 12:06:20 - Publico de usuario2: hola
+2025-10-22 12:06:24 - Publico de usuario3: hola
+2025-10-22 12:06:35 - Usuario salió: usuario2
+2025-10-22 12:06:36 - Usuario salió: usuario3
